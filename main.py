@@ -23,22 +23,26 @@ import os
 # Pass 2 (brief re-read, criteria 3 and 5): the checklist was one line and
 # lip-sync was just "pass". Freed space (title, repeated style in the example,
 # wordy continuity) now buys fault->fix pairs and a concrete lip-sync step.
+# Pass 3 (agy review): header names an open pipeline (LoRA/IP-Adapter weights
+# need one); generic [CHAR+3 anchors] slot; continuous shots chain frames but
+# cuts restart from the ref (lip-sync close-ups are cuts); generic QC line;
+# dialogue-referenced loudness (VO -16 / music -22 / ambience -30 LUFS).
 SECTIONS = [
-    "PIP LOCK (any i2v tool)",
+    "CHAR LOCK FORMULA (ex: PIP, i2v/Comfy)",
     "1 REF SHEET, grey bg: front/3-4/side/back + happy/angry/sad. "
     "Anchors: fox, 4 heads tall, amber eyes, white blaze, notched left ear; "
     "teal cap, red scarf, mustard bag; #E07A2F #1F8A8A #C8102E.",
     "2 LOCK: all shots: ref + LoRA 0.8/IP-Adapter 0.7, "
     "seed 4417, fixed props/wardrobe; 1 BG plate/location; "
-    "shot N last frame = N+1 first frame.",
-    "3 SHOT: [PIP+3 anchors] [action] [camera/lens] [light] "
-    "[flat 2D cel, thick lines] | NEG: new outfit, extra limbs, hue shift, text, flicker. "
-    "Ex: PIP, notched ear, red scarf, leaps a puddle, low side 35mm, dusk rim light.",
-    "4 SOUND: one TTS voice ID, speed 1.0, warm alto; record lines first, cut to them; "
-    "lip-sync close-ups to the WAV; ambience -24 LUFS, music -18 ducked, SFX on contact frames.",
+    "continuous: last->first frame; cut: from ref.",
+    "3 SHOT: [CHAR+3 anchors] [action] [camera/lens] [light] "
+    "[flat 2D cel] | NEG: new outfit, extra limbs, hue shift, text, flicker. "
+    "Ex: PIP, notched ear, red scarf, teal cap, leaps a puddle, low side 35mm, dusk rim light.",
+    "4 SOUND: one TTS voice ID, speed 1.0, warm alto; record VO first, cut to it; "
+    "lip-sync close-ups to VO; VO -16 LUFS, music -22 ducked, ambience -30, SFX on contact frames.",
     "5 FINISH: 2x upscale, RIFE to 24fps, deflicker, face fix 0.3; H.264 1080p 24fps 12Mbps, AAC 48k.",
-    "6 QC each shot: notch, red scarf, 4 heads, same voice? Drift: LoRA 0.9+re-seed; "
-    "flicker: cut motion; lips off: re-sync; new outfit: add to NEG.",
+    "6 QC/shot: anchors, head ratio, voice match? Drift: LoRA 0.9+re-seed; "
+    "flicker: cut motion; lips off: re-sync; outfit swap: NEG it.",
 ]
 TEXT = "\n".join(SECTIONS)
 LIMIT = 1000
