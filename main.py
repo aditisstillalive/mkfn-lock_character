@@ -26,13 +26,13 @@ SECTIONS = [
     "Anchors: fox, 4 heads tall, amber eyes, white chest blaze, notched left ear; "
     "teal cap, red scarf, mustard bag; #E07A2F #1F8A8A #C8102E.",
     "2 CONTINUITY: every shot: ref sheet + LoRA 0.8 (or IP-Adapter 0.7), "
-    "seed 4417, fixed props/wardrobe; one BG plate per location; "
+    "seed 4417, fixed props/wardrobe; 1 BG plate/location; "
     "shot N's last frame = shot N+1's start frame.",
     "3 SHOT: [PIP+3 anchors], [action], [camera/lens], [light], "
     "[flat 2D cel, thick lines] | NEG: new outfit, extra limbs, hue shift, text, flicker. "
     "Ex: PIP, notched ear, red scarf, leaps a puddle, low side 35mm, dusk rim light, flat 2D cel.",
-    "4 SOUND: one TTS voice ID, speed 1.0, warm alto; record lines first, cut shots to them; "
-    "lip-sync pass; ambience -24 LUFS, music -18 ducked under lines, SFX on the contact frame.",
+    "4 SOUND: one TTS voice ID, speed 1.0, warm alto; record lines first, cut to them; "
+    "lip-sync pass; ambience -24 LUFS, music -18 ducked under lines, SFX on contact frames.",
     "5 FINISH: 2x upscale, RIFE to 24fps, deflicker, face fix 0.3; H.264 1080p 24fps 12Mbps, AAC 48k.",
     "6 CHECK: ear notch, scarf red, 4 heads, same voice? Drift: re-seed from ref, cut motion.",
 ]
